@@ -1,0 +1,46 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1050" d:DesignHeight="650"
+        x:Class="oca.MainWindow"
+        Title="Gioco dell'Oca"
+        Width="1050" Height="650">
+
+    <DockPanel Margin="12" LastChildFill="True">
+
+        <!-- BARRA IN ALTO: Comandi e stato -->
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,10">
+            <TextBlock Text="Gioco dell'Oca - Tabellone (63 caselle)" FontSize="18" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button x:Name="BtnAvanza" Content="Lancia dadi e avanza" Click="BtnAvanza_Click"/>
+                <Button x:Name="BtnNuovaPartita" Content="Nuova partita" Click="BtnNuovaPartita_Click"/>
+                <TextBlock x:Name="TxtTurno" Text="Turno: Giocatore 1" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBlock x:Name="TxtPosizioni" Text="G1: Partenza | G2: Partenza" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="TxtVincitore" Text="" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- COLONNA DESTRA: Cronologia eventi -->
+        <Border DockPanel.Dock="Right"
+                Width="270"
+                Margin="12,0,0,0"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="8">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Top" Text="Cronologia eventi" FontWeight="Bold" Margin="0,0,0,6"/>
+                <ListBox x:Name="LstLog"/>
+            </DockPanel>
+        </Border>
+
+        <!-- CENTRO: Campo del tabellone generato da codice -->
+        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="6" Padding="8">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="GrigliaTabellone"/>
+            </ScrollViewer>
+        </Border>
+
+    </DockPanel>
+</Window>
