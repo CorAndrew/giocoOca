@@ -16,7 +16,7 @@ namespace oca
 
         private Tabellone tabellone;
         private List<string> logMosse;
-        private List<TextBlock> etichetteCaselle;
+        private List<Button> bottoniCaselle;
         private bool partitaTerminata;
 
         public MainWindow()
@@ -26,25 +26,25 @@ namespace oca
             AvviaNuovaPartita();
         }
 
+        private Button CreaBottoneCasella(int numeroCasella)
+        {
+            Button btn = new Button();
+            btn.Content = TestoCasella(numeroCasella);
+            return btn;
+        }
+
         private void CostruisciGriglia()
         {
-            GrigliaTabellone.Children.Clear();
-            GrigliaTabellone.RowDefinitions.Clear();
-            GrigliaTabellone.ColumnDefinitions.Clear();
-            etichetteCaselle = new List<TextBlock>();
+            bottoniCaselle = new List<Button>();
 
             for (int r = 0; r < Righe; r++)
             {
                 RowDefinition rd = new RowDefinition();
-                rd.Height = GridLength.Auto;
-                GrigliaTabellone.RowDefinitions.Add(rd);
             }
 
             for (int c = 0; c < Colonne; c++)
             {
                 ColumnDefinition cd = new ColumnDefinition();
-                cd.Width = GridLength.Auto;
-                GrigliaTabellone.ColumnDefinitions.Add(cd);
             }
 
             int numeroCasella = 1;
@@ -52,105 +52,16 @@ namespace oca
             {
                 for (int c = 0; c < Colonne; c++)
                 {
-                    Border riquadro = new Border();
-                    riquadro.Width = 78;
-                    riquadro.Height = 66;
-                    riquadro.Margin = new Thickness(3);
-                    riquadro.Padding = new Thickness(4);
-                    riquadro.BorderBrush = Brushes.DimGray;
-                    riquadro.BorderThickness = new Thickness(1);
-                    riquadro.CornerRadius = new CornerRadius(4);
-                    riquadro.Background = ColoreSfondoCasella(numeroCasella);
-
-                    TextBlock tb = new TextBlock();
-                    tb.Text = TestoCasella(numeroCasella);
-                    tb.TextWrapping = TextWrapping.Wrap;
-                    tb.FontSize = 11;
-                    tb.HorizontalAlignment = HorizontalAlignment.Center;
-                    tb.VerticalAlignment = VerticalAlignment.Center;
-                    tb.TextAlignment = TextAlignment.Center;
-
-                    riquadro.Child = tb;
-                    Grid.SetRow(riquadro, r);
-                    Grid.SetColumn(riquadro, c);
-
-                    GrigliaTabellone.Children.Add(riquadro);
-                    etichetteCaselle.Add(tb);
-
+                    Button btn = CreaBottoneCasella(numeroCasella);
+                    bottoniCaselle.Add(btn);
                     numeroCasella = numeroCasella + 1;
                 }
             }
         }
 
-        private IBrush ColoreSfondoCasella(int numero)
-        {
-            if (numero == 63)
-            {
-                return Brushes.Gold;
-            }
-            if (numero == 5 || numero == 9 || numero == 18 || numero == 27 || numero == 36 || numero == 45 || numero == 54)
-            {
-                return Brushes.LightSkyBlue;
-            }
-            if (numero == 6)
-            {
-                return Brushes.LightGreen;
-            }
-            if (numero == 19)
-            {
-                return Brushes.PeachPuff;
-            }
-            if (numero == 31)
-            {
-                return Brushes.LightCoral;
-            }
-            if (numero == 42)
-            {
-                return Brushes.Plum;
-            }
-            if (numero == 58)
-            {
-                return Brushes.Gainsboro;
-            }
-            return Brushes.White;
-        }
-
-        private string SiglaSpeciale(int numero)
-        {
-            if (numero == 63)
-            {
-                return "FINE";
-            }
-            if (numero == 5 || numero == 9 || numero == 18 || numero == 27 || numero == 36 || numero == 45 || numero == 54)
-            {
-                return "OCA";
-            }
-            if (numero == 6)
-            {
-                return "PONTE";
-            }
-            if (numero == 19)
-            {
-                return "CASA";
-            }
-            if (numero == 31)
-            {
-                return "PRIGIONE";
-            }
-            if (numero == 42)
-            {
-                return "LABIRINTO";
-            }
-            if (numero == 58)
-            {
-                return "SCHELETRO";
-            }
-            return "";
-        }
-
         private string TestoCasella(int numero)
         {
-            string sigla = SiglaSpeciale(numero);
+            string sigla = "";
             string pedine = "";
 
             if (tabellone != null)
@@ -252,18 +163,18 @@ namespace oca
 
         private void AggiornaTabelloneGrafico()
         {
-            if (etichetteCaselle == null || tabellone == null)
+            if (bottoniCaselle == null || tabellone == null)
             {
                 return;
             }
 
-            for (int i = 0; i < etichetteCaselle.Count; i++)
+            for (int i = 0; i < bottoniCaselle.Count; i++)
             {
-                TextBlock tb = etichetteCaselle[i] as TextBlock;
-                if (tb != null)
+                Button btn = bottoniCaselle[i] as Button;
+                if (btn != null)
                 {
                     int numero = i + 1;
-                    tb.Text = TestoCasella(numero);
+                    btn.Content = TestoCasella(numero);
                 }
             }
 
